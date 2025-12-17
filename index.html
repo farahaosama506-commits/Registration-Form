@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+    <div id="app">
+        <form @submit.prevent="handleSubmit" novalidate>
+        <div class="cont">
+            <h1>Register</h1>
+            <p>Pleas fill in this form to create your account</p>
+            <hr>
+
+            <label for="Full Name">
+                <b>Full Name</b>
+                <i class="fas fa-user"></i>
+            </label>
+            <div class="error" id="nameError" v-if="errors.name">{{errors.name}}</div>
+            <input type="text" placeholder="Your Name" name="name" id="name" v-model="formData.name">
+            
+
+            <label for="Your Email">
+                <b>Your Email</b>
+                <i class="fas fa-envelope"></i>
+                
+            </label>
+            <div class="error" id="emailError" v-if="errors.email">{{errors.email}}</div>
+            <input
+  type="text"
+  placeholder="Your Email"
+  v-model="formData.email"
+/>
+           
+
+
+            <label for="password">
+                <b>Password</b>
+                <i class="fas fa-lock"></i>
+            </label>
+            <div class="error" id="passwordError" v-if="errors.password">{{errors.password}}</div>
+            <input type="password" placeholder="Enter Password" name="psw" id="psw" v-model="formData.password">
+           
+
+            <label for="confirm-psw">
+                <b>Confirm Password</b>
+                <i class="fas fa-lock"></i>
+            </label>
+            <div class="error" id="confirmPasswordError" v-if="errors.confirmPassword">{{errors.confirmPassword}}</div>
+            <input type="password" placeholder="Repeat Password" name="repeat" id="psw-confirm" v-model="formData.confirmPassword">
+           
+            <hr>
+            <p>By Creating an account you agree to our <a href="#">Terms & Privacy</a>.</p>
+            <button type="submit" class="register">Register</button>
+        </div>
+
+        <div class="cont-sign">
+            <p>Already have an account?
+                <a href="#">Sign in</a>.
+            </p>
+        </div>
+    </form>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
